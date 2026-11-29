@@ -1,204 +1,177 @@
 <!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="utf-8">
+<html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b5d3b">
-<title>Namoz vaqtlari</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0b3d2e"><title>Namoz vaqti</title>
 <style>
-:root{--bg:#f1f5f2;--card:#fff;--ink:#12201a;--mute:#66786f;--acc:#0b5d3b;--on:#fff;--hi:#e3f2e9;--line:#d6e0da}
-:root[data-theme=dark]{--bg:#0e1612;--card:#16221c;--ink:#e8f1ec;--mute:#8fa59a;--acc:#4ade80;--on:#06210f;--hi:#1d3a2b;--line:#27382f}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top)}
-main{max-width:520px;margin:0 auto;padding:20px 16px 110px}
-h1{font-size:24px;margin:0}h2{font-size:19px;margin:22px 0 10px}
-.sub{color:var(--mute);margin:2px 0 16px}
-.tab{display:none}.tab.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.next{background:var(--acc);color:var(--on);border-radius:18px;padding:22px;margin-bottom:16px}
-.next small{opacity:.85;font-size:15px}.nom{font-size:30px;font-weight:700}
-.qolgan{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px}
-ul{list-style:none;margin:0;padding:0;overflow:hidden}
-li{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-li:last-child{border:0}li.hozir{background:var(--hi);font-weight:700}li.q{color:var(--mute)}
-.xabar,.holat{color:var(--mute);text-align:center;font-size:15px;margin:12px 0}
-.xabar{padding:18px}
-.jadval{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
-th,td{padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
-tr.bugun td{background:var(--hi);font-weight:700}
-.tas{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:10px}
-#tbtn{width:220px;height:220px;border-radius:50%;border:0;background:var(--acc);color:var(--on);font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-#tbtn:active{transform:scale(.97)}
-.row{display:flex;gap:10px;align-items:center;justify-content:center}
-select,.btn{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
-.btn{cursor:pointer}
-.ikki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ikki div{padding:16px;text-align:center}.ikki small{color:var(--mute)}.ikki b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
-.dua{padding:16px;margin-bottom:12px}.dua small{color:var(--acc);font-weight:700}.dua p{margin:6px 0 0;font-style:italic}
-.set{padding:6px 16px}.set label{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.set label:last-child{border:0}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:var(--mute);padding:9px 0 7px;font:inherit;font-size:12px;cursor:pointer}
-nav button.on{color:var(--acc);font-weight:700}
-nav button[hidden]{display:none}
-nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-footer{margin-top:22px;color:var(--mute);font-size:14px;text-align:center}
-</style>
-</head>
-<body>
-<main>
-<section class="tab on" id="t-vaqt">
-  <h1 id="hn">Namoz vaqtlari</h1><p class="sub" id="sana"></p>
-  <div class="next" id="next" hidden><small>Keyingi namoz</small><div class="nom" id="nom"></div><div class="qolgan" id="qolgan"></div></div>
-  <div class="card xabar" id="xabar" hidden></div>
-  <ul class="card" id="royxat"></ul>
-  <p class="holat" id="holat"></p>
-</section>
-<section class="tab" id="t-oy">
-  <h1>Oylik jadval</h1><p class="sub" id="oyn"></p>
-  <div class="card jadval"><table id="jad"></table></div>
-</section>
-<section class="tab" id="t-tas">
-  <h1>Tasbeh</h1><p class="sub">Bosib sanang</p>
-  <div class="tas">
-    <button id="tbtn" aria-label="Sanash">0</button>
-    <div class="row"><select id="maqsad"><option value="33">Maqsad: 33</option><option value="99">Maqsad: 99</option><option value="100">Maqsad: 100</option><option value="0">Cheksiz</option></select><button class="btn" id="treset">Tozalash</button></div>
+:root{--bg:#0b3d2e;--bg2:#06261c;--card:#ffffff14;--line:#ffffff22;--txt:#f4efe1;--mute:#b9c9bf;--gold:#e3b95c}
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,serif;color:var(--txt);background:linear-gradient(180deg,var(--bg),var(--bg2));min-height:100vh}
+.app{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center}
+select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font:inherit}select option{color:#000}
+.date{color:var(--mute);font-size:13px;text-align:right;line-height:1.4}
+h2.t{font-weight:400;color:var(--gold);font-size:26px;margin:6px 0 14px}
+.hero{position:relative;overflow:hidden;text-align:center;margin:18px 0;padding:22px 14px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 50% 0,#e3b95c26,transparent 70%)}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:.1;pointer-events:none}.hero>*{position:relative}
+.hero small{color:var(--mute);letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:40px;font-weight:400;color:var(--gold);margin:4px 0 2px}.hero .at{color:var(--mute);font-size:15px}
+.cd{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.cd div{flex:1;max-width:96px;background:#00000033;border:1px solid var(--line);border-radius:16px;padding:12px 0}
+.cd b{display:block;font-size:40px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1}
+.cd span{font-size:11px;color:var(--mute);letter-spacing:1px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.mini small{display:block;color:var(--mute);font-size:12px}.mini b{font-weight:400;font-size:24px;color:var(--gold)}
+.list{display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;padding:15px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:19px}
+.row b{font-weight:400;font-variant-numeric:tabular-nums}
+.row.next{border-color:var(--gold);background:#e3b95c22}.row.next span::before{content:"● ";color:var(--gold)}.row.past{opacity:.5}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:18px;line-height:1.6}
+.setup{text-align:center;margin-top:50px}.setup .moon{font-size:64px}.setup p{color:var(--mute);line-height:1.6;margin:8px 0 20px}
+button{font:inherit;background:var(--gold);color:#1a1a1a;border:0;border-radius:26px;padding:13px 28px;font-size:16px;cursor:pointer}
+button.ghost{background:none;color:var(--mute);border:1px solid var(--line);margin-top:12px;font-size:14px;padding:9px 20px}
+.bar{height:8px;background:var(--card);border-radius:8px;overflow:hidden;margin:20px 0 8px}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.hide{display:none!important}.err{color:#ff9d8f;margin-top:12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{color:var(--gold);font-weight:400;padding:8px 2px}td,th{text-align:center}td{padding:9px 2px;border-top:1px solid var(--line)}tr.today td{background:#e3b95c22;color:var(--gold)}
+.compass{width:250px;height:250px;margin:26px auto;border-radius:50%;border:2px solid var(--gold);position:relative;background:var(--card)}
+.compass.ok{box-shadow:0 0 30px var(--gold)}.compass i{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-style:normal;color:var(--mute);font-size:12px}
+.ar{position:absolute;inset:0;transition:transform .15s}.ar::before{content:"🕋";position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:34px}
+.ar::after{content:"";position:absolute;top:58px;left:50%;width:4px;height:68px;margin-left:-2px;background:var(--gold);border-radius:4px}
+.center{text-align:center}.big{font-size:64px;color:var(--gold);margin:18px 0}.tap{width:170px;height:170px;border-radius:50%;font-size:20px;background:radial-gradient(circle,#f1d388,var(--gold))}
+.set{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.set button{padding:6px 14px;font-size:15px}.set .s{display:flex;align-items:center;gap:10px}.set .s span{min-width:34px;text-align:center}
+.sw{background:var(--line);color:var(--txt)}.sw.on{background:var(--gold);color:#111}
+h3{font-weight:400;color:var(--mute);font-size:14px;margin:18px 0 8px}
+#toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:14px 22px;border-radius:20px;z-index:9;font-size:17px;box-shadow:0 8px 30px #0008}
+nav{position:fixed;left:0;right:0;bottom:0;background:#06261cf2;border-top:1px solid var(--line);padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);backdrop-filter:blur(8px)}
+nav div{max-width:480px;margin:0 auto;display:flex}
+nav a{flex:1;text-align:center;color:var(--mute);font-size:11px;cursor:pointer}nav a i{display:block;font-style:normal;font-size:22px}nav a.on{color:var(--gold)}
+</style></head><body>
+<div id="toast" class="hide"></div>
+<div class="app">
+<div id="setup" class="setup hide">
+ <div class="moon">🕌</div><h2 class="t">Assalomu alaykum</h2>
+ <p>Ilova birinchi marta ochilmoqda. Iltimos, internetni yoqing — bir yillik namoz vaqtlari yuklab olinadi. Shundan keyin internet kerak bo'lmaydi.</p>
+ <select id="cityPick"></select><div style="margin-top:20px"><button id="dl">Yuklab olish</button></div>
+ <div id="prog" class="hide"><div class="bar"><i id="pb"></i></div><p id="pt"></p></div>
+ <div id="err" class="err"></div><button class="ghost" id="demo">Dizaynni ko'rish (demo)</button>
+</div>
+<div id="main" class="hide">
+ <section id="v1">
+  <div class="top"><select id="city"></select><div class="date" id="date"></div></div>
+  <div class="hero">
+   <svg viewBox="0 0 400 120" fill="#e3b95c"><rect x="30" y="30" width="14" height="90"/><path d="M37 8l9 22h-18z"/><rect x="356" y="30" width="14" height="90"/><path d="M363 8l9 22h-18z"/><path d="M110 120V80a90 90 0 01180 0v40z"/></svg>
+   <small>Keyingi namozgacha</small><h1 id="nName">—</h1><div class="at" id="nTime"></div>
+   <div class="cd"><div><b id="ch">00</b><span>soat</span></div><div><b id="cm">00</b><span>daqiqa</span></div><div><b id="cs">00</b><span>soniya</span></div></div>
   </div>
-</section>
-<section class="tab" id="t-roza">
-  <h1>Ro'za</h1><p class="sub">Bugungi saharlik va iftorlik</p>
-  <div class="card xabar" id="rYoq" hidden></div>
-  <div id="rIch">
-  <div class="ikki"><div class="card"><small>Saharlik tugashi</small><b id="sah">--:--</b></div><div class="card"><small>Iftorlik</small><b id="ift">--:--</b></div></div>
-  <h2>Duolar</h2>
-  <div class="card dua"><small>Ro'za tutish niyati</small><p>Navaytu an asuma savma shahri ramazona minal-fajri ilal-mag'ribi xolisan lillahi ta'ala</p></div>
-  <div class="card dua"><small>Og'iz ochish (iftor) duosi</small><p>Allohumma laka sumtu va bika amantu va 'ala rizqika aftortu</p></div>
-  </div>
-</section>
-<section class="tab" id="t-set">
-  <h1>Sozlamalar</h1><p class="sub">&nbsp;</p>
-  <div class="card set">
-    <label>Hudud <select id="hudud"></select></label>
-    <label>Mavzu <select id="tema"><option value="auto">Avtomatik</option><option value="light">Yorug'</option><option value="dark">Qorong'i</option></select></label>
-  </div>
-  <footer>Manba: islom.uz<br>Namoz vaqtlari 15 kunga oldindan saqlanadi va internetsiz ham ko'rinadi.<br><small>Bu ilova Lochinbek Dilmurodov tomonidan tuzilgan</small></footer>
-</section>
-</main>
-<nav id="nav">
-<button class="on" data-t="vaqt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vaqtlar</button>
-<button data-t="oy"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Oylik</button>
-<button data-t="tas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>Tasbeh</button>
-<button data-t="roza"><svg viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z"/></svg>Ro'za</button>
-<button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Sozlama</button>
-</nav>
+  <div class="two"><div class="mini"><small>Saharlik tugashi</small><b id="sah"></b></div><div class="mini"><small>Iftor (og'iz ochish)</small><b id="ift"></b></div></div>
+  <div class="list" id="list"></div><div class="foot" id="foot"></div>
+ </section>
+ <section id="v2" class="hide"><h2 class="t">Oylik taqvim</h2><div id="cal"></div></section>
+ <section id="v3" class="hide center"><h2 class="t">Qibla</h2>
+  <div class="compass" id="cp"><i>SHIMOL ↑</i><div class="ar" id="ar"></div></div>
+  <p id="qd" style="color:var(--mute);line-height:1.6"></p><button class="ghost" id="qb">Kompasni yoqish</button></section>
+ <section id="v4" class="hide center"><h2 class="t">Tasbeh</h2><div class="big" id="cnt">0</div>
+  <button class="tap" id="tp">Bos</button><br><button class="ghost" id="rs">Nolga qaytarish</button></section>
+ <section id="v5" class="hide"><h2 class="t">Sozlamalar</h2><div id="sets"></div></section>
+</div></div>
+<nav id="nav" class="hide"><div><a data-v="v1" class="on"><i>🕌</i>Vaqtlar</a><a data-v="v2"><i>📅</i>Taqvim</a><a data-v="v3"><i>🧭</i>Qibla</a><a data-v="v4"><i>📿</i>Tasbeh</a><a data-v="v5"><i>⚙️</i>Sozlama</a></div></nav>
 <script>
-const API="https://namoz-vaqtlari.more-info.uz:444/api/GetDailyPrayTimes/";
-const HUDUDLAR={"Toshkent":"Toshkent","Samarqand":"Samarqand","Farg'ona":"Farg'ona","Andijon":"Andijon","Namangan":"Namangan","Buxoro":"Buxoro","Qashqadaryo":"Qashqadaryo","Surxondaryo":"Surxandaryo","Xorazm":"Xiva","Navoiy":"Navoiy","Jizzax":"Jizzax","Sirdaryo":"Sirdaryo","Qoraqalpog'iston":"Qoraqalpog'iston"};
-const NOM=["Bomdod","Quyosh","Peshin","Asr","Shom","Xufton"];
-const OY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
-const $=id=>document.getElementById(id);
-const p2=n=>String(n).padStart(2,"0");
-const sana=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
-const qosh=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const vaqt=(d,s)=>{const [a,b]=s.split(":");const x=new Date(d);x.setHours(+a,+b,0,0);return x};
-const HOY=["Muharram","Safar","Rabiul avval","Rabiul oxir","Jumadul avval","Jumadul oxir","Rajab","Sha'bon","Ramazon","Shavvol","Zulqa'da","Zulhijja"];
-function hijriy(d){try{const p={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d).forEach(x=>p[x.type]=+x.value);return p.month?p:null}catch(e){return null}}
-function hijriMatn(d){const h=hijriy(d);return h?h.day+" "+HOY[h.month-1]+" "+h.year:""}
-function ramazonmi(){const h=hijriy(new Date());return !!h&&h.month===9}
-const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const CITIES={"Toshkent":[41.3111,69.2797],"Samarqand":[39.6542,66.9597],"Buxoro":[39.7747,64.4286],"Andijon":[40.7821,72.3442],"Namangan":[40.9983,71.6726],"Farg'ona":[40.3842,71.7843],"Nukus":[42.4531,59.6103],"Qarshi":[38.8606,65.7891],"Urganch":[41.55,60.6333],"Termiz":[37.2242,67.2783],"Jizzax":[40.1158,67.8422],"Guliston":[40.4897,68.7842],"Navoiy":[40.103,65.3739]};
+const PR=[["Fajr","Bomdod"],["Sunrise","Quyosh"],["Dhuhr","Peshin"],["Asr","Asr"],["Maghrib","Shom"],["Isha","Xufton"]];
+const KEY="namoz_v2",$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let mem=null,tick=null,city="Toshkent",why="";
+const load=()=>{try{return JSON.parse(ls.get(KEY))}catch(e){return null}};
+let S={n:true,a:true,off:{},mute:{Sunrise:1}};try{S=Object.assign(S,JSON.parse(ls.get("ns")))}catch(e){}
+const saveS=()=>ls.set("ns",JSON.stringify(S));
 
-let kesh={};try{kesh=JSON.parse(get("kesh","{}"))||{}}catch(e){}
-function saqla(){
-  const eski=sana(qosh(new Date(),-40));
-  for(const h in kesh)for(const k in kesh[h])if(k<eski)delete kesh[h][k];
-  set("kesh",JSON.stringify(kesh));
-}
-const vaqtlar=(h,d)=>((kesh[h]||{})[sana(d)])||null;
-let hudud=get("hudud","Toshkent");if(!HUDUDLAR[hudud])hudud="Toshkent";
+async function dlIslom(c,prog){
+ const r=await fetch("data/"+c.toLowerCase().replace("'","")+".json");
+ if(!r.ok)throw new Error("data fayl topilmadi (HTTP "+r.status+")");
+ const j=await r.json();if(!j.data||!Object.keys(j.data).length)throw new Error("data fayl bo'sh");
+ prog(1);return {city:c,data:j.data,src:"islom.uz"}}
+async function dlAladhan(c,prog){const [lat,lon]=CITIES[c],now=new Date(),data={};
+ for(let i=0;i<12;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);
+  const r=await fetch(`https://api.aladhan.com/v1/calendar/${d.getFullYear()}/${d.getMonth()+1}?latitude=${lat}&longitude=${lon}&method=3&school=1`);
+  if(!r.ok)throw new Error("Aladhan HTTP "+r.status);const j=await r.json();
+  j.data.forEach(x=>{const [dd,mm,yy]=x.date.gregorian.date.split("-"),t={};PR.forEach(([k])=>t[k]=x.timings[k].slice(0,5));data[`${yy}-${mm}-${dd}`]=t});prog((i+1)/12)}
+ return {city:c,data,src:"aladhan",why}}
+async function download(c,p){try{return await dlIslom(c,p)}catch(e){why=String(e.message||e);return await dlAladhan(c,p)}}
+const demo=c=>{const data={},n=new Date();for(let i=0;i<365;i++)data[ds(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i))]={Fajr:"05:12",Sunrise:"06:38",Dhuhr:"12:30",Asr:"16:05",Maghrib:"18:21",Isha:"19:44"};return {city:c,data,src:"demo"}};
+const fill=(s,cur)=>s.innerHTML=Object.keys(CITIES).map(c=>`<option ${c===cur?"selected":""}>${c}</option>`).join("");
+function setup(){$("setup").classList.remove("hide");$("main").classList.add("hide");$("nav").classList.add("hide");fill($("cityPick"),"Toshkent")}
+// vaqtga tuzatish (daqiqa)
+function adj(s,k){const [h,m]=s.split(":");let x=(+h*60+ +m+(S.off[k]||0))%1440;x=(x+1440)%1440;return pad(x/60|0)+":"+pad(x%60)}
+function adjDay(o){if(!o)return null;const r={};PR.forEach(([k])=>r[k]=adj(o[k],k));return r}
 
-async function bir(h,d){
-  if(vaqtlar(h,d))return true;
-  try{
-    const r=await fetch(API+encodeURIComponent(HUDUDLAR[h])+"/"+sana(d));
-    const js=await r.json();if(!js.isSuccess)return false;
-    const x=js.response;
-    const v=[x.bomdod,x.quyosh,x.peshin,x.asr,x.shom,x.xufton].map(t=>t?String(t).slice(0,5):null);
-    if(v.includes(null))return false;
-    (kesh[h]=kesh[h]||{})[sana(d)]=v;return true;
-  }catch(e){return false}
-}
-let holat="";
-async function yangila(){
-  const h=hudud,t=new Date();
-  holat="Yangilanmoqda...";$("holat").textContent=holat;
-  const res=await Promise.all(Array.from({length:15},(_,i)=>bir(h,qosh(t,i))));
-  saqla();if(h!==hudud)return;
-  holat=res[0]?"":(vaqtlar(h,t)?"Internet yo'q, saqlangan ma'lumot ko'rsatilmoqda":"Ma'lumot olinmadi. Internetni tekshiring.");
-  $("holat").textContent=holat;chiz();
-}
-function chiz(){
-  const now=new Date();
-  $("hn").textContent=hudud;
-  $("sana").textContent=now.getDate()+" "+OY[now.getMonth()]+" "+now.getFullYear()+(hijriMatn(now)?"  ·  "+hijriMatn(now):"");
-  const b=vaqtlar(hudud,now),ul=$("royxat");ul.innerHTML="";
-  $("sah").textContent=b?b[0]:"--:--";$("ift").textContent=b?b[4]:"--:--";
-  if(!b){$("next").hidden=true;$("xabar").hidden=false;$("xabar").textContent=holat==="Yangilanmoqda..."?"Vaqtlar yuklanmoqda...":"Bu kun uchun ma'lumot yo'q.";return}
-  $("xabar").hidden=true;
-  let k=-1;for(const i of [0,2,3,4,5])if(vaqt(now,b[i])>now){k=i;break}
-  NOM.forEach((n,i)=>{const li=document.createElement("li");if(i===1)li.className="q";if(i===k)li.className="hozir";li.innerHTML="<span>"+n+"</span><span>"+b[i]+"</span>";ul.append(li)});
-  tik();
-}
-function tik(){
-  const now=new Date(),b=vaqtlar(hudud,now);if(!b)return;
-  let nom,t;
-  for(const i of [0,2,3,4,5]){const x=vaqt(now,b[i]);if(x>now){nom=NOM[i];t=x;break}}
-  if(!t){const e=vaqtlar(hudud,qosh(now,1));if(e){nom="Bomdod (ertaga)";t=vaqt(qosh(now,1),e[0])}}
-  if(!t){$("next").hidden=true;return}
-  $("next").hidden=false;$("nom").textContent=nom;
-  const s=Math.max(0,Math.floor((t-now)/1000));
-  $("qolgan").textContent=p2(Math.floor(s/3600))+":"+p2(Math.floor(s%3600/60))+":"+p2(s%60);
-  if(s===0)setTimeout(chiz,1000);
-}
-async function oyChiz(){
-  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),kun=new Date(y,m+1,0).getDate();
-  $("oyn").textContent=hudud+", "+OY[m]+" "+y;
-  const h=hudud;
-  await Promise.all(Array.from({length:kun},(_,i)=>bir(h,new Date(y,m,i+1))));saqla();
-  let s="<tr><th>Kun</th><th>Bom</th><th>Quy</th><th>Pesh</th><th>Asr</th><th>Shom</th><th>Xuf</th></tr>";
-  for(let i=1;i<=kun;i++){const v=vaqtlar(h,new Date(y,m,i));
-    s+="<tr"+(i===n.getDate()?' class="bugun"':"")+"><td>"+i+"</td>"+(v?v.map(x=>"<td>"+x+"</td>").join(""):'<td colspan="6">—</td>')+"</tr>"}
-  $("jad").innerHTML=s;
-}
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));
-  if(b.dataset.t==="oy")oyChiz();scrollTo(0,0);
-});
-const sel=$("hudud");
-Object.keys(HUDUDLAR).forEach(h=>{const o=document.createElement("option");o.value=o.textContent=h;sel.append(o)});
-sel.value=hudud;
-sel.onchange=()=>{hudud=sel.value;set("hudud",hudud);chiz();yangila()};
-function tema(){const m=get("tema","auto");const d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";document.querySelector('meta[name=theme-color]').content=d?"#0e1612":"#0b5d3b"}
-$("tema").value=get("tema","auto");$("tema").onchange=()=>{set("tema",$("tema").value);tema()};tema();
-let sn=+get("tasbeh",0),mq=+get("maqsad",33);
-$("maqsad").value=String(mq);$("tbtn").textContent=sn;
-$("tbtn").onclick=()=>{sn++;if(mq&&sn>mq)sn=1;$("tbtn").textContent=sn;set("tasbeh",sn);if(navigator.vibrate)navigator.vibrate(mq&&sn===mq?[80,40,80]:12)};
-$("treset").onclick=()=>{sn=0;$("tbtn").textContent=0;set("tasbeh",0)};
-$("maqsad").onchange=()=>{mq=+$("maqsad").value;set("maqsad",mq)};
-function rozaHolat(){
-  const r=ramazonmi();$("rIch").hidden=!r;$("rYoq").hidden=r;
-  if(r)return;
-  let n=0;const t=new Date();
-  for(let i=1;i<=400;i++){const h=hijriy(qosh(t,i));if(h&&h.month===9&&h.day===1){n=i;break}}
-  $("rYoq").innerHTML="Hozir Ro'za oyi emas.<br>Bu bo'lim Ro'za oyida ochiladi."+(n?"<br><br><b>Ramazongacha taxminan "+n+" kun qoldi.</b>":"");
-}
-rozaHolat();
-chiz();yangila();setInterval(tik,1000);setInterval(chiz,60000);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-</script>
-</body>
-</html>
+function render(db){mem=db;city=db.city;$("setup").classList.add("hide");$("main").classList.remove("hide");$("nav").classList.remove("hide");fill($("city"),city);
+ const now=new Date(),t=adjDay(db.data[ds(now)]),tm=adjDay(db.data[ds(new Date(now.getTime()+864e5))]);
+ const dn=["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];let hj="";
+ try{hj=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now).replace(" AH","")}catch(e){}
+ $("date").innerHTML=`${dn[now.getDay()]}, ${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}<br>${hj}`;
+ let h="<table><tr><th></th>"+PR.map(p=>`<th>${p[1].slice(0,4)}</th>`).join("")+"</tr>";
+ for(let d=1;d<=31;d++){const dt=new Date(now.getFullYear(),now.getMonth(),d),x=adjDay(db.data[ds(dt)]);if(!x||dt.getMonth()!==now.getMonth())continue;
+  h+=`<tr class="${d===now.getDate()?"today":""}"><td>${d}</td>${PR.map(([p])=>`<td>${x[p]}</td>`).join("")}</tr>`}
+ $("cal").innerHTML=h+"</table>";
+ qibla();sets();
+ if(!t){$("list").innerHTML="";$("nName").textContent="Baza eskirgan";$("nTime").textContent="Yangilash uchun internetni yoqing";
+  $("foot").innerHTML='<button id="upd">Yangilash</button>';$("upd").onclick=()=>{ls.del(KEY);mem=null;boot()};return}
+ $("sah").textContent=t.Fajr;$("ift").textContent=t.Maghrib;
+ const toD=(s,a=0)=>{const [h,m]=s.split(":"),d=new Date();d.setDate(d.getDate()+a);d.setHours(+h,+m,0,0);return d};
+ function paint(){const n=new Date();let nx=PR.findIndex(([k])=>toD(t[k])>n),w,tom=false;
+  if(nx<0){nx=0;w=toD((tm||t).Fajr,1);tom=true}else w=toD(t[PR[nx][0]]);
+  const df=Math.max(0,Math.floor((w-n)/1000));
+  $("ch").textContent=pad(df/3600|0);$("cm").textContent=pad(df%3600/60|0);$("cs").textContent=pad(df%60);
+  $("nName").textContent=PR[nx][1];$("nTime").textContent=(tom?"ertaga ":"bugun ")+w.toTimeString().slice(0,5);
+  $("list").innerHTML=PR.map(([k,l],i)=>`<div class="row ${i===nx&&!tom?"next":""} ${toD(t[k])<=n?"past":""}"><span>${l}</span><b>${t[k]}</b></div>`).join("");
+  PR.forEach(([k,l])=>{const dd=n-toD(t[k]);if(dd>=0&&dd<60000&&!S.mute[k]){const f=ds(n)+k;let L=[];try{L=JSON.parse(ls.get("fired"))||[]}catch(e){}
+   if(!L.includes(f)){L.push(f);ls.set("fired",JSON.stringify(L.slice(-12)));notify(l)}}})}
+ paint();clearInterval(tick);tick=setInterval(paint,1000);
+ const last=Object.keys(db.data).sort().pop();
+ $("foot").innerHTML=db.src==="islom.uz"?`Manba: islom.uz<br>Offline ishlaydi · baza ${last} gacha`:db.src==="demo"?"Demo ma'lumot":`⚠️ Zaxira manba (Aladhan) — Muftiyatdan farq qilishi mumkin<br>islom.uz xatosi: ${db.why||why||"noma'lum"}<br>Sozlamalardan daqiqani tuzatishingiz mumkin`}
+
+// Bildirishnoma + ovoz
+function toast(m){const e=$("toast");e.textContent=m;e.classList.remove("hide");setTimeout(()=>e.classList.add("hide"),12000);e.onclick=()=>e.classList.add("hide")}
+function beep(){try{const c=new (window.AudioContext||webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+i*.45;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,s);g.gain.exponentialRampToValueAtTime(.001,s+.7);o.start(s);o.stop(s+.7)})}catch(e){}}
+function notify(name){const m=`${name} namozi vaqti bo'ldi`;toast("🕌 "+m);if(S.a)beep();
+ if(S.n&&"Notification"in window&&Notification.permission==="granted"){const o={body:"Namozga shoshiling",tag:name,vibrate:[200,100,200]};
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(m,o));else new Notification(m,o)}catch(e){}}}
+function sets(){let h=`<h3>BILDIRISHNOMA</h3>
+ <div class="set"><span>Namoz vaqtida xabar</span><button class="sw ${S.n?"on":""}" id="sn">${S.n?"Yoqilgan":"O'chiq"}</button></div>
+ <div class="set"><span>Ovozli signal</span><button class="sw ${S.a?"on":""}" id="sa">${S.a?"Yoqilgan":"O'chiq"}</button></div>
+ <div class="set"><span>Sinab ko'rish</span><button id="st">Test</button></div>
+ <h3>QAYSI NAMOZLARDA XABAR BERILSIN</h3>`;
+ PR.forEach(([k,l])=>h+=`<div class="set"><span>${l}</span><button class="sw ${S.mute[k]?"":"on"}" data-m="${k}">${S.mute[k]?"O'chiq":"Yoqilgan"}</button></div>`);
+ h+=`<h3>VAQTNI TUZATISH (daqiqa) — idora taqvimiga moslash uchun</h3>`;
+ PR.forEach(([k,l])=>h+=`<div class="set"><span>${l}</span><div class="s"><button data-o="${k}" data-d="-1">−</button><span>${(S.off[k]||0)>0?"+":""}${S.off[k]||0}</span><button data-o="${k}" data-d="1">+</button></div></div>`);
+ h+=`<div class="foot">Eslatma: bildirishnoma ilova ochiq turganda ishonchli ishlaydi. Yopiq holatda ishlashi uchun keyingi bosqichda service worker qo'shiladi.</div>`;
+ $("sets").innerHTML=h;
+ $("sn").onclick=async()=>{S.n=!S.n;if(S.n&&"Notification"in window&&Notification.permission==="default")await Notification.requestPermission();saveS();sets()};
+ $("sa").onclick=()=>{S.a=!S.a;saveS();sets()};$("st").onclick=async()=>{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();notify("Test")};
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mute[b.dataset.m]=S.mute[b.dataset.m]?0:1;saveS();sets()});
+ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const k=b.dataset.o;S.off[k]=(S.off[k]||0)+ +b.dataset.d;saveS();render(mem)})}
+
+// Qibla
+function qibla(){const [la,lo]=CITIES[city],r=x=>x*Math.PI/180,k=[21.4225,39.8262],dl=r(k[1]-lo);
+ window.QB=(Math.atan2(Math.sin(dl)*Math.cos(r(k[0])),Math.cos(r(la))*Math.sin(r(k[0]))-Math.sin(r(la))*Math.cos(r(k[0]))*Math.cos(dl))*180/Math.PI+360)%360;
+ $("ar").style.transform=`rotate(${QB}deg)`;$("qd").textContent=`${city}dan Ka'ba yo'nalishi: ${Math.round(QB)}° (shimoldan soat mili bo'yicha). Telefonni tekis ushlab, tugmani bosing — kompas jonli ishlaydi.`}
+$("qb").onclick=async()=>{try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=="granted")return}catch(e){}
+ const o=e=>{const h=e.webkitCompassHeading??(e.alpha!=null?360-e.alpha:null);if(h==null)return;const d=((QB-h)%360+360)%360;$("ar").style.transform=`rotate(${d}deg)`;
+  const ok=d<6||d>354;$("cp").classList.toggle("ok",ok);if(ok)$("qd").textContent="✅ Qibla to'g'ri yo'nalishda"};
+ addEventListener("deviceorientationabsolute",o,true);addEventListener("deviceorientation",o,true)};
+let c=+ls.get("tasbeh")||0;$("cnt").textContent=c;
+$("tp").onclick=()=>{c++;$("cnt").textContent=c;ls.set("tasbeh",c);navigator.vibrate&&navigator.vibrate(15)};
+$("rs").onclick=()=>{c=0;$("cnt").textContent=0;ls.set("tasbeh",0)};
+document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x===a));["v1","v2","v3","v4","v5"].forEach(v=>$(v).classList.toggle("hide",v!==a.dataset.v))});
+async function run(c,p){const db=await download(c,p);ls.set(KEY,JSON.stringify(db));render(db)}
+$("dl").onclick=async()=>{$("err").textContent="";$("prog").classList.remove("hide");$("dl").disabled=true;
+ try{await run($("cityPick").value,p=>{$("pb").style.width=p*100+"%";$("pt").textContent=`Yuklanmoqda… ${Math.round(p*12)}/12 oy`})}
+ catch(e){$("err").textContent="Internet yo'q yoki server javob bermadi. Qayta urinib ko'ring.";$("prog").classList.add("hide")}$("dl").disabled=false;
+ if("Notification"in window&&Notification.permission==="default")Notification.requestPermission()};
+$("demo").onclick=()=>render(demo("Toshkent"));
+$("city").onchange=async e=>{try{await run(e.target.value,()=>{})}catch(x){alert("Shahar almashtirish uchun internet kerak.");fill($("city"),city)}};
+function boot(){const db=mem||load();db?render(db):setup()}boot();
+</script></body></html>
