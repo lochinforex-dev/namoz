@@ -16,11 +16,13 @@ jobs:
       - name: Android loyihasini tayyorlash
         run: |
           mkdir www
-          cp index.html manifest.json sw.js icon-192.png icon-512.png www/
+          cp index.html manifest.json sw.js icon-192.png icon-512.png azon.mp3 www/
           npm init -y
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7
           npx cap init "Namoz vaqti" uz.namozvaqti.app --web-dir www
           npx cap add android
+          mkdir -p android/app/src/main/res/raw
+          cp azon.mp3 android/app/src/main/res/raw/azon.mp3
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n</manifest>#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: APK yig'ish
