@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08183a"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Namoz vaqti</title>
+<meta name="theme-color" content="#06163a"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>Namoz vaqti</title>
 <style>
 :root{--bg:#0f2a5c;--bg2:#08183a;--card:#ffffff10;--line:#ffffff1f;--txt:#f5ecd9;--mute:#a9b7d4;--gold:#f2b24a;--turq:#46c2b8}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -53,6 +53,27 @@ nav{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-ins
 nav div{max-width:456px;margin:0 auto;display:flex;background:#06122cee;border:1px solid var(--line);border-radius:24px;padding:6px;backdrop-filter:blur(10px)}
 nav a{flex:1;text-align:center;color:var(--mute);font-size:11px;cursor:pointer;padding:8px 0;border-radius:18px}nav a svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{background:var(--turq);color:#06222a;font-weight:600}
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}.brand svg{width:44px;height:44px;filter:drop-shadow(0 4px 12px #f2b24a55)}
+.brand b{display:block;font-family:Georgia,serif;font-weight:400;font-size:24px;letter-spacing:.3px}.brand small{color:var(--turq);font-size:13px}
+.hero{position:relative;border-radius:130px 130px 32px 32px;padding-top:26px;box-shadow:0 20px 50px #0006,inset 0 1px 0 #ffffff30}
+.hero.night::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.8;background-image:radial-gradient(1.6px 1.6px at 18% 14%,#fff,#0000),radial-gradient(1.2px 1.2px at 78% 10%,#fff,#0000),radial-gradient(1.4px 1.4px at 60% 24%,#fff,#0000),radial-gradient(1px 1px at 32% 30%,#fff,#0000),radial-gradient(1.5px 1.5px at 88% 34%,#fff,#0000),radial-gradient(1px 1px at 8% 38%,#fff,#0000)}
+.row{backdrop-filter:blur(6px);box-shadow:0 2px 0 #ffffff0a inset}.row.next{box-shadow:0 10px 28px #46c2b855}
+.row.next span::before{display:none}.row.past{opacity:.4}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px;margin-right:12px;opacity:.85}
+.mini{position:relative;overflow:hidden}.mini::after{content:"";position:absolute;right:-14px;top:-14px;width:54px;height:54px;border:1px solid #ffffff22;transform:rotate(45deg)}
+section{animation:fi .45s ease both}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+nav div{box-shadow:0 12px 40px #0008}
+
+body{background:#06163a!important}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}.bg svg{width:100%;height:100%}
+.app{position:relative}
+.hero{backdrop-filter:blur(7px)}
+.bg{opacity:.78}
+.mini{background:#071a42d9!important}.row{background:#0a2050c7}.row.next{background:var(--turq)}
+select{background:#071a42cc}
+body{background:#06163a!important}
+.bg{display:none}
 </style></head><body>
 <div id="toast" class="hide"></div>
 <div class="app">
@@ -65,6 +86,7 @@ nav a.on{background:var(--turq);color:#06222a;font-weight:600}
 </div>
 <div id="main" class="hide">
  <section id="v1">
+  <div class="brand"><svg viewBox="0 0 40 40"><path d="M20 3l4 9 9-4-4 9 9 4-9 4 4 9-9-4-4 9-4-9-9 4 4-9-9-4 9-4-4-9 9 4z" fill="#f2b24a"/><circle cx="20" cy="20" r="6" fill="#0f2a5c"/></svg><div><b>Namoz vaqti</b><small>Assalomu alaykum</small></div></div>
   <div class="top"><select id="city"></select><div class="date" id="date"></div></div>
   <div class="hero"><div class="arcw"><svg id="arc" viewBox="0 0 320 170"></svg><div class="mid"><small>Keyingi namozgacha</small><h1 id="nName">—</h1><div class="at" id="nTime"></div></div></div>
    <div class="cd"><div><b id="ch">00</b><span>soat</span></div><i>:</i><div><b id="cm">00</b><span>daqiqa</span></div><i>:</i><div><b id="cs">00</b><span>soniya</span></div></div></div>
@@ -93,7 +115,7 @@ const saveS=()=>ls.set("ns",JSON.stringify(S));
 
 // ====== NAMOZ VAQTLARINI HISOBLASH (internet va API kerak emas) ======
 // Islom.uz jadvaliga moslash uchun sozlamalar (burchaklar va daqiqa tuzatishlari):
-const CAL={fa:15.4,ia:15.4,sr:1,dh:0,asr:-1,mg:3};
+const CAL={fa:15.4,fo:0,sa:1.1,so:2,dh:5,asr:.5,ma:1.3,mo:-.5,ia:16,io:-6}; // namozvaqti.uz (Toshkent) jadvaliga moslangan
 function calc(k,city){const [y,m,d]=k.split("-").map(Number),[lat,lon]=CITIES[city],R=Math.PI/180;
  const n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(n-1);
  const eot=229.18*(7.5e-5+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
@@ -101,8 +123,8 @@ function calc(k,city){const [y,m,d]=k.split("-").map(Number),[lat,lon]=CITIES[ci
  const ph=lat*R,noon=12+5-lon/15-eot/60;
  const H=a=>{const c=(Math.sin(a*R)-Math.sin(ph)*Math.sin(de))/(Math.cos(ph)*Math.cos(de));return Math.acos(Math.max(-1,Math.min(1,c)))/R/15};
  const aa=Math.atan(1/(2+Math.tan(Math.abs(ph-de))))/R;
- const f=(h,o)=>{const x=Math.round(h*60+o)%1440;return pad(x/60|0)+":"+pad(x%60)};
- return {Fajr:f(noon-H(-CAL.fa),0),Sunrise:f(noon-H(-.833),CAL.sr),Dhuhr:f(noon,CAL.dh),Asr:f(noon+H(aa),CAL.asr),Maghrib:f(noon+H(-.833),CAL.mg),Isha:f(noon+H(-CAL.ia),0)}}
+ const f=(h,o)=>{const x=((Math.round(h*60+o)%1440)+1440)%1440;return pad(x/60|0)+":"+pad(x%60)};
+ return {Fajr:f(noon-H(-CAL.fa),CAL.fo),Sunrise:f(noon-H(-CAL.sa),CAL.so),Dhuhr:f(noon,CAL.dh),Asr:f(noon+H(aa),CAL.asr),Maghrib:f(noon+H(-CAL.ma),CAL.mo),Isha:f(noon+H(-CAL.ia),CAL.io)}}
 const mk=c=>({city:c,src:"calc",data:new Proxy({},{get:(o,k)=>typeof k==="string"&&/^\d{4}-\d\d-\d\d$/.test(k)?calc(k,c):undefined})});
 const fill=(s,cur)=>s.innerHTML=Object.keys(CITIES).map(c=>`<option ${c===cur?"selected":""}>${c}</option>`).join("");
 function setup(){$("setup").classList.remove("hide");$("main").classList.add("hide");$("nav").classList.add("hide");fill($("cityPick"),"Toshkent")}
@@ -113,7 +135,7 @@ function adjDay(o){if(!o)return null;const r={};PR.forEach(([k])=>r[k]=adj(o[k],
 function sky(t,cur){const m=x=>{const [a,b]=x.split(":");return +a*60+ +b};let c=["#16224d","#0a1231"];
  if(cur>=m(t.Fajr)&&cur<m(t.Sunrise))c=["#3a4a92","#b5617c"];else if(cur>=m(t.Sunrise)&&cur<m(t.Asr))c=["#1f56a8","#2a86ae"];
  else if(cur>=m(t.Asr)&&cur<m(t.Maghrib))c=["#2d4c92","#c98a3c"];else if(cur>=m(t.Maghrib)&&cur<m(t.Isha))c=["#2b2a70","#7e3f7d"];
- document.querySelector(".hero").style.background=`linear-gradient(160deg,${c[0]},${c[1]})`}
+ document.querySelector(".hero").classList.toggle("night",c[0]==="#16224d");document.querySelector(".hero").style.background=`linear-gradient(160deg,${c[0]}a6,${c[1]}bf)`}
 function drawArc(t,n,nx){sky(t,n.getHours()*60+n.getMinutes());const m=x=>{const [a,b]=x.split(":");return +a*60+ +b},a0=m(t.Fajr),a1=m(t.Isha),cur=n.getHours()*60+n.getMinutes(),f=Math.min(1,Math.max(0,(cur-a0)/(a1-a0)));
  const P=x=>[160-140*Math.cos(Math.PI*x),150-140*Math.sin(Math.PI*x)],D="M20 150A140 140 0 0 1 300 150";
  const dots=PR.map(([k],i)=>{const [x,y]=P((m(t[k])-a0)/(a1-a0));return `<circle cx="${x}" cy="${y}" r="${i===nx?6:3.5}" fill="${i===nx?"#46c2b8":"#a9b7d4"}"/>`}).join(""),[sx,sy]=P(f);
@@ -124,20 +146,23 @@ async function schedNative(db){
  try{
   let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();if(p.display!=="granted")return;
   try{const e=await LN.checkExactNotificationSetting();if(e.exact_alarm!=="granted"&&!ls.get("exactAsked")){ls.set("exactAsked","1");toast("Aniq vaqtda signal berishi uchun ruxsat bering");await LN.changeExactNotificationSetting()}}catch(e){}
-  await LN.createChannel({id:"namoz",name:"Namoz vaqti",description:"Namoz vaqti kirganda",importance:5,visibility:1,vibration:true});
+  await LN.createChannel({id:"azon2",name:"Namoz vaqti",description:"Namoz vaqti kirganda",importance:5,visibility:1,vibration:true,sound:"azon.mp3"});
   const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(x=>({id:x.id}))});
   const now=new Date(),list=[];
   for(let i=0;i<30;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),t=adjDay(db.data[ds(d)]);if(!t)continue;
    const base=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)-18000;
    PR.forEach(([k,l],j)=>{if(S.mute[k])return;const [h,m]=t[k].split(":"),at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+h,+m,0);
-    if(at>now)list.push({id:base*10+j,title:l+" namozi vaqti bo'ldi",body:"Namozga shoshiling",channelId:"namoz",schedule:{at,allowWhileIdle:true}})})}
+    if(at>now)list.push({id:base*10+j,title:l+" namozi vaqti bo'ldi",body:"Namozga shoshiling",channelId:"azon2",sound:"azon.mp3",schedule:{at,allowWhileIdle:true}})})}
   if(list.length)await LN.schedule({notifications:list});
  }catch(e){console.log("native notif",e)}}
+function hijri(d){try{const p={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+ const M=["Muharram","Safar","Rabiul avval","Rabiul oxir","Jumodul avval","Jumodul oxir","Rajab","Sha'bon","Ramazon","Shavvol","Zulqa'da","Zulhijja"];return `${p.day} ${M[p.month-1]}, ${parseInt(p.year)}-yil`}catch(e){return""}}
+const IC={"Fajr": "<path d=\"M3 19h18M8 19a4 4 0 018 0\"/><circle cx=\"17\" cy=\"6\" r=\"1\"/><circle cx=\"7\" cy=\"8\" r=\".8\"/>", "Sunrise": "<path d=\"M3 19h18M7 19a5 5 0 0110 0M12 6v4M8.5 8l1.5 1.5M15.5 8L14 9.5\"/>", "Dhuhr": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>", "Asr": "<circle cx=\"12\" cy=\"14\" r=\"3.5\"/><path d=\"M12 5v2M4 14h2M18 14h2M6.5 8.5L8 10M17.5 8.5L16 10M3 20h18\"/>", "Maghrib": "<path d=\"M3 19h18M7 19a5 5 0 0110 0M12 4v5M9 7l3 3 3-3\"/>", "Isha": "<path d=\"M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z\"/>"};
 function render(db){mem=db;city=db.city;setTimeout(()=>schedNative(db),800);$("setup").classList.add("hide");$("main").classList.remove("hide");$("nav").classList.remove("hide");fill($("city"),city);
  const now=new Date(),t=adjDay(db.data[ds(now)]),tm=adjDay(db.data[ds(new Date(now.getTime()+864e5))]);
  const dn=["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];let hj="";
- try{hj=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now).replace(" AH","")}catch(e){}
- $("date").innerHTML=`${dn[now.getDay()]}, ${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}<br>${hj}`;
+ hj="";
+ $("date").innerHTML=`${dn[now.getDay()]}, ${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}`;
  let h="<table><tr><th></th>"+PR.map(p=>`<th>${p[1].slice(0,4)}</th>`).join("")+"</tr>";
  for(let d=1;d<=31;d++){const dt=new Date(now.getFullYear(),now.getMonth(),d),x=adjDay(db.data[ds(dt)]);if(!x||dt.getMonth()!==now.getMonth())continue;
   h+=`<tr class="${d===now.getDate()?"today":""}"><td>${d}</td>${PR.map(([p])=>`<td>${x[p]}</td>`).join("")}</tr>`}
@@ -152,16 +177,17 @@ function render(db){mem=db;city=db.city;setTimeout(()=>schedNative(db),800);$("s
   const df=Math.max(0,Math.floor((w-n)/1000));
   $("ch").textContent=pad(df/3600|0);$("cm").textContent=pad(df%3600/60|0);$("cs").textContent=pad(df%60);
   $("nName").textContent=PR[nx][1];drawArc(t,n,nx);$("nTime").textContent=(tom?"ertaga ":"bugun ")+w.toTimeString().slice(0,5);
-  $("list").innerHTML=PR.map(([k,l],i)=>`<div class="row ${i===nx&&!tom?"next":""} ${toD(t[k])<=n?"past":""}"><span>${l}</span><b>${t[k]}</b></div>`).join("");
+  $("list").innerHTML=PR.map(([k,l],i)=>`<div class="row ${i===nx&&!tom?"next":""} ${toD(t[k])<=n?"past":""}"><span><svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>${l}</span><b>${t[k]}</b></div>`).join("");
   PR.forEach(([k,l])=>{const dd=n-toD(t[k]);if(dd>=0&&dd<60000&&!S.mute[k]){const f=ds(n)+k;let L=[];try{L=JSON.parse(ls.get("fired"))||[]}catch(e){}
    if(!L.includes(f)){L.push(f);ls.set("fired",JSON.stringify(L.slice(-12)));notify(l)}}})}
  paint();clearInterval(tick);tick=setInterval(paint,1000);
  const last=Object.keys(db.data).sort().pop();
- $("foot").innerHTML="Quyosh holatidan hisoblanadi · internet kerak emas<br>Islom.uz taqvimiga moslashtirilgan";}
+ $("foot").innerHTML="Manba: namozvaqti.uz taqvimiga moslashtirilgan<br>Internet kerak emas — vaqtlar telefonda hisoblanadi";}
 
 // Bildirishnoma + ovoz
-function toast(m){const e=$("toast");e.textContent=m;e.classList.remove("hide");setTimeout(()=>e.classList.add("hide"),12000);e.onclick=()=>e.classList.add("hide")}
-function beep(){try{const c=new (window.AudioContext||webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+i*.45;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,s);g.gain.exponentialRampToValueAtTime(.001,s+.7);o.start(s);o.stop(s+.7)})}catch(e){}}
+function toast(m){const e=$("toast");e.textContent=m;e.classList.remove("hide");setTimeout(()=>e.classList.add("hide"),12000);e.onclick=()=>{e.classList.add("hide");try{AZ&&AZ.pause()}catch(x){}}}
+let AZ;function beep(){try{(AZ=new Audio("azon.mp3")).play().catch(beep0)}catch(e){beep0()}}
+function beep0(){try{const c=new (window.AudioContext||webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+i*.45;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,s);g.gain.exponentialRampToValueAtTime(.001,s+.7);o.start(s);o.stop(s+.7)})}catch(e){}}
 function notify(name){const m=`${name} namozi vaqti bo'ldi`;toast("🕌 "+m);if(S.a)beep();
  if(S.n&&"Notification"in window&&Notification.permission==="granted"){const o={body:"Namozga shoshiling",tag:name,vibrate:[200,100,200]};
   try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(m,o));else new Notification(m,o)}catch(e){}}}
